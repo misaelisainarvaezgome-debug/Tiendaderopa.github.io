@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Ropa</title>
+  <style>
+    .product {
+        background: var(--white);
+       padding: 30px;
+       border-radius: 20px;
+       text-align: center;
+       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+       overflow: hidden;
+    }
+
+    .product img {
+     width: 100%;
+     height: 300px;
+     object-fit: cover;
+     border-radius: 30px;
+      transition: transform 0.3s ease;
+    }
+
+.product:hover img {
+  transform: scale(1.05);
+}
+
+    :root {
+      --bg: #fffffffb;
+      --primary: #222;
+      --secondary: #777;
+      --accent: #c59d5f;
+      --white: #99ce85;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--primary);
+    }
+
+    header {
+      background: var(--white);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      padding: 40px;
+    }
+
+    .gallery img {
+      width: 200px;
+      margin: 10px;
+      border-radius: 10px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: var(--white);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background: var(--accent);
+      border: none;
+      padding: 10px;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #a67c3b;
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Tienda Bellmont</h1>
+  <nav>
+    <a href="#index">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section id="index">
+  <h2>Quiénes Somos</h2>
+  <p>Somos una tienda de ropa moderna con estilo unico y fresco, ofreciendo calidad y elegancia para nuestros clientes.</p>
+  <p>Les ofresemos buenos precios en nuestra tienda</p>
+
+  <h2>Galería</h2>
+  <div class="gallery">
+    <img src="5db7fa3b674edfed9a64e0a2a3738d37.jpg">
+    <img src="81c2602babe2a1098f495037f93a24e3.jpg">
+    <img src="963c48f7f5be5b7cf05df0eedf845cb6.jpg">
+    <img src="IMG-20260417-WA0016.jpg">
+    <img src="f90327a72ce1dc043dcc8ef5026bc81b.jpg">
+  </div>
+</section>
+
+<section id="catalogo">
+  <h2>Catálogo</h2>
+  <div class="products">
+    <div class="product">
+        <img src="8a0c0bd5473556bac72e5b92d21b9c0d.jpg" alt="Camiseta">
+      <h3>Camiseta</h3>
+      <p>$20</p>
+      <button onclick="addToCart('Camiseta',20)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="0173540da5bf01c293885f694dcc6db6.jpg" alt="pantalon">
+      <h3>Pantalón</h3>
+      <p>$35</p>
+      <button onclick="addToCart('Pantalón',35)">Agregar</button>
+    </div>
+      <div class="product">
+        <img src="d97e2bb5be41b03fd669cab3a8ec4862.jpg" alt="Chaqueta">
+      <h3>Chaqueta</h3>
+      <p>$50</p>
+      <button onclick="addToCart('Chaqueta',50)">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="f33901e884e578702cf6fd0e65e13a26.jpg" alt="Zapatos">
+      <h3>Zapatos</h3>
+      <p>$60</p>
+      <button onclick="addToCart('Zapatos',60)">Agregar</button>
+    </div>
+  </div>
+
+  <h3>Carrito</h3>
+  <ul id="cart"></ul>
+  <p>Total: $<span id="total">0</span></p>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <form>
+    <input type="text" placeholder="Nombre" required>
+    <input type="email" placeholder="Correo" required>
+    <textarea placeholder="Mensaje"></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+
+<footer>
+  <p>Ubicación: Masaya, Nicaragua</p>
+  <p>Síguenos en redes sociales</p>
+</footer>
+
+<script>
+  let total = 0;
+
+  function addToCart(product, price) {
+    const cart = document.getElementById('cart');
+    const item = document.createElement('li');
+    item.textContent = product + ' - $' + price;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'X';
+    removeBtn.onclick = function() {
+      cart.removeChild(item);
+      total -= price;
+      document.getElementById('total').textContent = total;
+    };
+
+    item.appendChild(removeBtn);
+    cart.appendChild(item);
+
+    total += price;
+    document.getElementById('total').textContent = total;
+  }
+</script>
+
+</body>
+</html>
